@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulario de alta en la sede electrónica de educación">
+  <title>Alta en la sede electrónica | Ministerio de Educación</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#" aria-label="Inicio - Ministerio de Educación">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <path d="M22 3 4 11v3h36v-3L22 3Zm-13 15v14h5V18h-5Zm11 0v14h5V18h-5Zm11 0v14h5V18h-5ZM4 35v5h36v-5H4Z"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Gobierno de España</strong>
+          <small>Ministerio de Educación</small>
+        </span>
+      </a>
+      <span class="header-label">Sede electrónica</span>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <div class="container">
+      <a href="#">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Alta de usuario</span>
+    </div>
+  </nav>
+
+  <main class="container page-layout">
+    <aside class="help-panel" aria-labelledby="help-title">
+      <span class="eyebrow">Trámites y servicios</span>
+      <h2 id="help-title">¿Necesita ayuda?</h2>
+      <p>Consulte las instrucciones antes de completar el formulario.</p>
+      <ul>
+        <li>Todos los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</li>
+        <li>Use los datos exactamente como aparecen en su documento de identidad.</li>
+        <li>La contraseña debe tener al menos 8 caracteres.</li>
+      </ul>
+      <a class="help-link" href="#informacion">Ver información legal <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <section class="form-card" aria-labelledby="page-title">
+      <div class="form-heading">
+        <span class="step-label">Alta de usuario</span>
+        <h1 id="page-title">Formulario de la sede de educación</h1>
+        <p>Complete sus datos para crear una cuenta de acceso a la sede electrónica.</p>
+      </div>
+
+      <div id="success-message" class="alert alert-success" role="status" hidden>
+        <strong>Solicitud registrada correctamente.</strong>
+        <span>Puede continuar con el acceso a los servicios electrónicos.</span>
+      </div>
+
+      <form id="registration-form" novalidate>
+        <fieldset>
+          <legend><span>1</span> Datos del usuario</legend>
+          <p class="fieldset-intro">Introduzca sus datos personales tal como figuran en su documento de identidad.</p>
+
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="first-name">Nombre <span aria-hidden="true">*</span></label>
+              <input id="first-name" name="firstName" type="text" autocomplete="given-name" required minlength="2" maxlength="60">
+              <small class="error" id="first-name-error"></small>
+            </div>
+
+            <div class="field">
+              <label for="last-name-1">Primer apellido <span aria-hidden="true">*</span></label>
+              <input id="last-name-1" name="lastName1" type="text" autocomplete="family-name" required minlength="2" maxlength="60">
+              <small class="error" id="last-name-1-error"></small>
+            </div>
+
+            <div class="field">
+              <label for="last-name-2">Segundo apellido</label>
+              <input id="last-name-2" name="lastName2" type="text" autocomplete="additional-name" maxlength="60">
+              <small class="error" id="last-name-2-error"></small>
+            </div>
+
+            <div class="field">
+              <label for="birth-date">Fecha de nacimiento <span aria-hidden="true">*</span></label>
+              <input id="birth-date" name="birthDate" type="date" autocomplete="bday" required>
+              <small class="error" id="birth-date-error"></small>
+            </div>
+
+            <div class="field">
+              <label for="document-type">Tipo de documento <span aria-hidden="true">*</span></label>
+              <select id="document-type" name="documentType" required>
+                <option value="">Seleccione una opción</option>
+                <option value="dni">DNI</option>
+                <option value="nie">NIE</option>
+              </select>
+              <small class="error" id="document-type-error"></small>
+            </div>
+
+            <div class="field field-full">
+              <label for="document-number">Número de documento <span aria-hidden="true">*</span></label>
+              <input id="document-number" name="documentNumber" type="text" autocomplete="off" required maxlength="9" placeholder="Ej.: 12345678Z">
+              <small class="hint">Introduzca la letra en mayúscula, sin espacios ni guiones.</small>
+              <small class="error" id="document-number-error"></small>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
+            <p>Este identificador se utilizará como usuario de acceso a la sede electrónica.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>2</span> Datos de acceso</legend>
+          <p class="fieldset-intro">Cree unas credenciales seguras. No comparta su contraseña con terceros.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="password">Contraseña <span aria-hidden="true">*</span></label>
+              <div class="password-field">
+                <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="64" aria-describedby="password-help password-error">
+                <button type="button" class="password-toggle" data-target="password" aria-label="Mostrar contraseña">Mostrar</button>
+              </div>
+              <small class="hint" id="password-help">8 caracteres, con mayúscula, minúscula y número.</small>
+              <small class="error" id="password-error"></small>
+            </div>
+
+            <div class="field">
+              <label for="password-confirmation">Repetir contraseña <span aria-hidden="true">*</span></label>
+              <div class="password-field">
+                <input id="password-confirmation" name="passwordConfirmation" type="password" autocomplete="new-password" required maxlength="64" aria-describedby="password-confirmation-error">
+                <button type="button" class="password-toggle" data-target="password-confirmation" aria-label="Mostrar contraseña repetida">Mostrar</button>
+              </div>
+              <small class="error" id="password-confirmation-error"></small>
+            </div>
+
+            <div class="field field-full">
+              <label for="support-number">Número de soporte / IDESP</label>
+              <input id="support-number" name="supportNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Si dispone de él">
+              <small class="hint">Este dato es opcional.</small>
+              <small class="error" id="support-number-error"></small>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
+            <p>Si selecciona DNI deberá informar el IDESP. Si selecciona NIE deberá informar el IXESP para que el sistema pueda verificar sus datos con la Dirección General de la Policía.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>3</span> Datos de contacto</legend>
+          <p class="fieldset-intro">Use una dirección de correo a la que pueda acceder para recibir avisos relacionados con su cuenta.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+              <small class="error" id="email-error"></small>
+            </div>
+
+            <div class="field">
+              <label for="email-confirmation">Repetir correo electrónico <span aria-hidden="true">*</span></label>
+              <input id="email-confirmation" name="emailConfirmation" type="email" autocomplete="email" required maxlength="120">
+              <small class="error" id="email-confirmation-error"></small>
+            </div>
+
+            <div class="field field-full">
+              <label for="phone">Teléfono móvil <span aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" pattern="[0-9]{9,15}" maxlength="15" placeholder="Ej.: 612345678">
+              <small class="hint">Incluya únicamente números, sin espacios ni guiones.</small>
+              <small class="error" id="phone-error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <section class="legal-section" id="informacion" aria-labelledby="legal-title">
+          <h2 id="legal-title">Declaraciones y consentimiento</h2>
+          <label class="checkbox-field" for="privacy">
+            <input id="privacy" name="privacy" type="checkbox" required>
+            <span>He leído y acepto la <a href="#" target="_blank" rel="noopener">política de privacidad</a> y el tratamiento de mis datos personales para la gestión de esta solicitud. <span aria-hidden="true">*</span></span>
+          </label>
+          <small class="error" id="privacy-error"></small>
+
+          <label class="checkbox-field" for="accuracy">
+            <input id="accuracy" name="accuracy" type="checkbox" required>
+            <span>Declaro que los datos facilitados son ciertos y que puedo acreditar su veracidad. <span aria-hidden="true">*</span></span>
+          </label>
+          <small class="error" id="accuracy-error"></small>
+        </section>
+
+        <div class="form-actions">
+          <button type="reset" class="button button-secondary">Borrar formulario</button>
+          <button type="submit" class="button button-primary">Aceptar y continuar <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>Ministerio de Educación · Sede electrónica</p>
+      <nav aria-label="Enlaces legales">
+        <a href="#">Accesibilidad</a>
+        <a href="#">Aviso legal</a>
+        <a href="#">Protección de datos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
